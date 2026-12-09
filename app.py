@@ -39,7 +39,6 @@ if not API_KEY:
 API_KEY = str(API_KEY).strip()
 client = genai.Client(api_key=API_KEY) if API_KEY else None
 
-if "page" not in st.session_state:
 
 
 if "page" not in st.session_state:
