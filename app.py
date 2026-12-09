@@ -26,8 +26,21 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-API_KEY = __import__("os").getenv("GEMINI_API_KEY", "").strip()
+import os
+
+try:
+    API_KEY = st.secrets.get("GEMINI_API_KEY", "")
+except Exception:
+    API_KEY = ""
+
+if not API_KEY:
+    API_KEY = os.getenv("GEMINI_API_KEY", "")
+
+API_KEY = str(API_KEY).strip()
 client = genai.Client(api_key=API_KEY) if API_KEY else None
+
+if "page" not in st.session_state:
+
 
 if "page" not in st.session_state:
     st.session_state.page = "Dashboard"
