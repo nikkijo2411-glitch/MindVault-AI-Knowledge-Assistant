@@ -1,0 +1,16 @@
+# Ignore all local application data
+/data/
+
+# Ignore environment and Python files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Ignore generated files
+*.log
+.DS_Store
+Thumbs.db

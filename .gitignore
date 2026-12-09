@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.streamlit/
+data/documents/*
+data/indexes/*
+data/chunks/*
+data/chat_history/*
+!data/documents/.gitkeep
+!data/indexes/.gitkeep
+!data/chunks/.gitkeep
+!data/chat_history/.gitkeep
+
+/data/
