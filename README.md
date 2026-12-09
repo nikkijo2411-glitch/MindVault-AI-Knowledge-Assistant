@@ -1,119 +1,116 @@
-# MindVault — Your AI-Powered Knowledge Memory
+# 🧠 MindVault – AI-Powered Knowledge Assistant
 
-MindVault is a local-first Streamlit application for uploading documents and asking questions about their contents using Gemini and FAISS.
+MindVault is a personal AI-powered knowledge management application that transforms documents into searchable knowledge using Retrieval-Augmented Generation (RAG).
 
-## Features
+Users can upload PDF, DOCX, and TXT files, ask questions in natural language, and receive AI-generated answers based on the content of their documents.
 
-- Upload PDF, DOCX, and TXT documents
-- Extract text and split it into overlapping chunks
-- Generate Gemini embeddings
-- Build and persist FAISS vector indexes
-- Semantic search across one or all documents
-- Retrieval-augmented answers using Gemini
-- Follow-up question context from recent chat history
-- Persistent chat history across app restarts
-- Source document names shown with answers
-- Delete documents and their local indexes
-- Local document, index, chunk, and chat storage
-- Export chat history from the app's data file
+## ✨ Features
 
-## Requirements
+- 📄 Upload PDF, DOCX, and TXT documents.
+- 🔍 Semantic search using FAISS vector database.
+- 🤖 AI-powered answers using Google Gemini.
+- 📚 Context-aware responses with source references.
+- 💬 Chat history persistence.
+- 🗂️ Document management and deletion.
+- 🎯 Search across all documents or a selected document.
+- 💻 Local document and index storage.
 
-- Windows, macOS, or Linux
-- Python 3.10+
-- A Google Gemini API key
+## 🛠️ Tech Stack
 
-## Setup on Windows (PowerShell)
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Streamlit | User interface |
+| Google Gemini | AI and embeddings |
+| FAISS | Vector similarity search |
+| RAG | Context-based answer generation |
 
-1. Extract the ZIP file.
-2. Open the `MindVault` folder in VS Code.
-3. Open the VS Code terminal.
-4. Create and activate a virtual environment:
-
-```powershell
-py -m venv venv
-.\venv\Scripts\Activate.ps1
-```
-
-If PowerShell blocks activation, run:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
-```
-
-5. Install dependencies:
-
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-6. Copy `.env.example` to `.env` and put your Gemini API key in `.env`:
-
-```text
-GEMINI_API_KEY=your_real_key_here
-```
-
-Do not share or upload your `.env` file.
-
-7. Start MindVault:
-
-```powershell
-python -m streamlit run app.py
-```
-
-The browser should open at the local Streamlit address, usually `http://localhost:8501`.
-
-## Project structure
+## 📁 Project Structure
 
 ```text
 MindVault/
+│
 ├── app.py
 ├── config.py
 ├── requirements.txt
-├── .env.example
-├── modules/
-│   ├── document_processor.py
-│   ├── embeddings.py
-│   ├── vector_store.py
-│   ├── ai_assistant.py
-│   └── chat_memory.py
+├── README.md
+│
 ├── assets/
 │   └── style.css
-└── data/
-    ├── documents/
-    ├── indexes/
-    ├── chunks/
-    └── chat_history/
+│
+├── modules/
+│   ├── ai_assistant.py
+│   ├── chat_memory.py
+│   ├── document_processor.py
+│   ├── embeddings.py
+│   └── vector_store.py
+│
+└── data/  (local application data)
 ```
 
-## Local data
+## ⚙️ Installation and Setup
 
-MindVault stores uploaded originals, extracted text/chunks, FAISS indexes, and chat history under `data/`. Back up this folder to preserve your library. Do not delete individual index/chunk files manually while keeping their document metadata.
+### 1. Clone the repository
 
-## How it works
+```bash
+git clone https://github.com/nikkijo2411-glitch/MindVault-AI-Knowledge-Assistant.git
+cd MindVault-AI-Knowledge-Assistant
+```
 
-1. A document is parsed into text.
-2. Text is split into overlapping chunks.
-3. Gemini creates document embeddings.
-4. FAISS stores normalized vectors for similarity search.
-5. A question is embedded and matched against document chunks.
-6. Gemini receives the retrieved passages plus recent conversation context and generates an answer.
-7. MindVault displays source filenames.
+### 2. Create a virtual environment
 
-## Privacy note
+```bash
+python -m venv venv
+```
 
-Files and indexes are stored locally. To answer questions, MindVault sends the question and retrieved document passages to Google's Gemini API. Avoid uploading confidential or sensitive material unless you are comfortable with this processing.
+### 3. Activate the environment
 
-## Troubleshooting
+Windows:
 
-- **API key not found:** Check that `.env` is in the same folder as `app.py`, and that it contains `GEMINI_API_KEY=...`.
-- **Package install issue:** Use Python 3.10–3.12 and run `python -m pip install -r requirements.txt`.
-- **No text extracted from PDF:** Scanned/image-only PDFs need OCR; this version extracts selectable PDF text.
-- **Embedding/model error:** Check internet connectivity, API key validity, and Gemini API access/quota.
-- **Port already in use:** Run `python -m streamlit run app.py --server.port 8502`.
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-## Academic project description
+### 4. Install dependencies
 
-MindVault demonstrates document ingestion, text chunking, dense vector embeddings, approximate/exact similarity retrieval with FAISS, and retrieval-augmented generation (RAG) using a large language model.
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure Gemini API Key
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Never upload your API key to GitHub.
+
+### 6. Run the application
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in the terminal.
+
+## 🔐 Privacy
+
+Uploaded documents, extracted text, vector indexes, and chat history are stored locally. Relevant document passages and prompts are sent to Google's Gemini API for AI processing.
+
+Avoid uploading confidential information unless you are comfortable with this processing.
+
+## 🚀 Future Enhancements
+
+- Multi-user authentication
+- Cloud-based document storage
+- Improved document analytics
+- Additional file format support
+- Advanced knowledge retrieval
+
+## 👩‍💻 Developer
+
+**MindVault – AI-Powered Knowledge Assistant**
+
+Developed as a final-year B.Tech Computer Science and Engineering project.
