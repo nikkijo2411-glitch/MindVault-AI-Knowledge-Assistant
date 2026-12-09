@@ -109,6 +109,20 @@ Avoid uploading confidential information unless you are comfortable with this pr
 - Additional file format support
 - Advanced knowledge retrieval
 
+## 📸 Application Screenshots
+
+### Dashboard
+![MindVault Dashboard](screenshots/dashboard.png)
+
+### AI Assistant
+![AI Assistant](screenshots/ai-assistant.png)
+
+### My Library
+![My Library](screenshots/my-library.png)
+
+### Source References
+![Source References](screenshots/source-references.png)
+
 ## 👩‍💻 Developer
 
 **MindVault – AI-Powered Knowledge Assistant**
